@@ -79,6 +79,10 @@ ls /usr/share/payloadsallthethings 2>/dev/null | head   # el repo que enseñó e
 
 > Esto lo hago YO en el proyector, **una sola vez, antes de empezar los bloques, en el PC del aula**. Es la web espejo (reservas, con DB y registros reales). De paso ven **cómo se descarga y se levanta una web Flask de verdad**. Después, todo lo demás (Bloques 0 a 6) es atacar ESTA web y que ellos repliquen en la suya.
 
+> **🖥️ Entorno del aula (Ubuntu anfitrión + Kali en VirtualBox):** hago **TODO dentro de la VM de Kali** —clonar, arrancar miweb, navegador, Burp, nmap—. Así todo es `127.0.0.1` en una sola máquina y me ahorro la red anfitrión↔VM.
+> 🔴 **No** arranco miweb en el Ubuntu y ataco desde Kali: ahí `127.0.0.1:5000` en Kali **no** es el host (necesitaría IP del host, `--host 0.0.0.0` y tocar VirtualBox). Todo en Kali.
+> ⏱️ **Clono e instalo ANTES de clase** (los pasos 1-2 necesitan Internet una vez); en clase ya arranca offline. Si `venv` falla en una Kali mínima: `sudo apt install -y python3-venv`.
+
 ### 1) Descargo la web desde GitHub (repo del curso)
 ```bash
 git clone https://github.com/jmpicon/curso-ciberseguridad-2026-27.git
@@ -134,7 +138,7 @@ rm -f datos/miweb.db        # y repito el paso 5 si quiero la DB limpia de nuevo
 
 > **En claro:** para proyectar la demo me basta **Python + navegador**. Kali es cómodo para las herramientas (Burp, nmap, sqlmap), no imprescindible para lo esencial. El curso asume Kali en los equipos de alumno; si el PC del proyector no lo es, hago la parte troncal igual.
 
-> ✅ **Con la web descargada, desplegada y comprobada, paso a BLOQUE 0 y todo lo demás.**
+> ✅ **Con la web descargada, desplegada y comprobada, paso a BLOQUE 0 y todo lo demás.** Este mismo PASO 0, hecho **antes de clase** en la VM, es mi **smoke test**: si la web levanta y entro como `lucia`, y de paso `which nmap whatweb gobuster sqlmap burpsuite` responde, voy sobrado.
 
 ---
 

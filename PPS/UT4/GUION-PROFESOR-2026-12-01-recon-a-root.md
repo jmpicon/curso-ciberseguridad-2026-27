@@ -45,9 +45,10 @@ which nikto zaproxy 2>/dev/null        # barrido del Bloque 5 (al menos uno)
 ls /usr/share/wordlists/dirb/common.txt
 ls /usr/share/payloadsallthethings 2>/dev/null | head   # el repo que enseñó el compañero
 
-# 2) Despliego MI web espejo del proyector = miweb (reservas, con DB y registros),
-#    siguiendo la sección «🚀 PASO 0 — DESPLIEGUE DE LA WEB» (justo debajo del pre-vuelo).
-#    Resumen: cd a la carpeta, pip install, 2 variables de entorno, flask --app wsgi run → :5000
+# 2) Descargo y despliego MI web espejo = miweb (reservas, con DB y registros),
+#    siguiendo la sección «🚀 PASO 0 — DESCARGAR Y DESPLEGAR» (justo debajo del pre-vuelo).
+#    Resumen: git clone del repo, cd a PPS/practicas/PPS-2026-11-17-miweb-LAB, venv+pip,
+#    2 variables de entorno, flask --app wsgi run → :5000
 
 # 3) Tengo a mano la TABLA DE TRADUCCIÓN por stack (Anexo D) proyectable.
 ```
@@ -74,27 +75,28 @@ ls /usr/share/payloadsallthethings 2>/dev/null | head   # el repo que enseñó e
 
 ---
 
-# 🚀 PASO 0 — DESPLIEGUE DE LA WEB DE DEMOSTRACIÓN (miweb)
+# 🚀 PASO 0 — DESCARGAR Y DESPLEGAR LA WEB DE DEMOSTRACIÓN (miweb)
 
-> Esto lo hago YO en el proyector, **una sola vez, antes de empezar los bloques**. Es la web espejo (reservas, con DB y registros reales). Lo proyecto paso a paso para que vean, de paso, **cómo se levanta una web Flask de verdad**. Después, todo lo demás (Bloques 0 a 6) es atacar ESTA web y que ellos repliquen en la suya.
+> Esto lo hago YO en el proyector, **una sola vez, antes de empezar los bloques, en el PC del aula**. Es la web espejo (reservas, con DB y registros reales). De paso ven **cómo se descarga y se levanta una web Flask de verdad**. Después, todo lo demás (Bloques 0 a 6) es atacar ESTA web y que ellos repliquen en la suya.
 
-### 1) Voy a la carpeta de la web
+### 1) Descargo la web desde GitHub (repo del curso)
 ```bash
-cd ~/docencia/2026-2027/PPS/DOCENTE-2026-11-17-miweb-solucion
-ls          # debo ver: miweb/   wsgi.py   requirements.txt   ...
+git clone https://github.com/jmpicon/curso-ciberseguridad-2026-27.git
+cd curso-ciberseguridad-2026-27/PPS/practicas/PPS-2026-11-17-miweb-LAB
 ```
-> Nota: ese `-solucion` es la solución del ejercicio de **secretos**, NO de las inyecciones; las vulnerabilidades web siguen **vivas a propósito** para hoy.
+> Sin git: en GitHub, botón verde **Code → Download ZIP**, lo descomprimo y entro a `PPS/practicas/PPS-2026-11-17-miweb-LAB`. (Esta es la miweb de partida, con las vulnerabilidades web **vivas a propósito** para hoy.)
 
 ### 2) Preparo el entorno e instalo dependencias
 ```bash
-python3 -m venv .venv && source .venv/bin/activate     # recomendable (aísla las librerías)
-python3 -m pip install -r requirements.txt             # instala Flask y demás
+python3 -m venv .venv && . .venv/bin/activate          # Windows: .venv\Scripts\activate
+pip install -r requirements.txt                        # instala Flask y demás
 ```
 
 ### 3) Defino los secretos por variable de entorno (sin esto NO arranca)
 ```bash
 export MIWEB_SECRET_KEY="$(python3 -c 'import secrets;print(secrets.token_hex(32))')"
 export MIWEB_ADMIN_CLAVE="Admin2026Demo"
+# Windows (cmd):  set MIWEB_SECRET_KEY=unacadenalarga    y    set MIWEB_ADMIN_CLAVE=Admin2026Demo
 ```
 > La web lee estos valores de `os.environ`; **no hay secretos en el código**. Si falta uno, lanza `RuntimeError` y no arranca: es intencionado (justo lo que enseñamos en PPS).
 
@@ -122,7 +124,17 @@ Abro `http://127.0.0.1:5000` en el navegador, entro como **`lucia` / `Lucia.2026
 rm -f datos/miweb.db        # y repito el paso 5 si quiero la DB limpia de nuevo.
 ```
 
-> ✅ **Con la web desplegada y comprobada, paso a BLOQUE 0 y todo lo demás.**
+### ❓ ¿Necesito Kali Linux para esto?
+| Tarea | ¿Kali? |
+|---|---|
+| **Levantar miweb** | **No** — solo Python 3 + Flask (Mac, Windows, Linux o Kali). |
+| **Demo SQLi / XSS / IDOR a mano** (el núcleo) | **No** — basta el **navegador**. |
+| **Burp Suite** (interceptar / Repeater) | Opcional; **Burp Community** es gratis en cualquier SO. |
+| **nmap / whatweb / gobuster / sqlmap** (recon y automatización) | Aquí ayuda Kali; en un PC normal se instalan sueltas o se omite esa parte. |
+
+> **En claro:** para proyectar la demo me basta **Python + navegador**. Kali es cómodo para las herramientas (Burp, nmap, sqlmap), no imprescindible para lo esencial. El curso asume Kali en los equipos de alumno; si el PC del proyector no lo es, hago la parte troncal igual.
+
+> ✅ **Con la web descargada, desplegada y comprobada, paso a BLOQUE 0 y todo lo demás.**
 
 ---
 
